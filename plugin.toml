@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-nodejs-releases"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Node.js releases subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-nodejs-releases"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "nodejs.release/list",
+  "nodejs.release/get",
+  "nodejs.release/schema",
+  "health/check",
+]
+subject_kinds = ["nodejs.release"]
+
+[[env]]
+key = "NODEJS_MAJOR"
+description = "Optional Node.js major version filter, such as 24."
+required = false
+
+[[env]]
+key = "NODEJS_LTS"
+description = "Optional LTS release filter. Accepts true or false."
+required = false
+
+[[env]]
+key = "NODEJS_SECURITY"
+description = "Optional security release filter. Accepts true or false."
+required = false
+
+[[env]]
+key = "NODEJS_FILE"
+description = "Optional release file/platform filter, such as linux-x64, osx-arm64-tar, or win-x64-msi."
+required = false
+
+[[env]]
+key = "NODEJS_LOCAL_QUERY"
+description = "Optional local text query applied to release records."
+required = false
+
+[[env]]
+key = "NODEJS_LIMIT"
+description = "Optional maximum release count from 1 to 500. Defaults to 100."
+required = false
+
+[[env]]
+key = "NODEJS_INDEX_URL"
+description = "Optional Node.js release index JSON URL. Defaults to https://nodejs.org/download/release/index.json."
+required = false
+
+[[env]]
+key = "NODEJS_RELEASE_BASE_URL"
+description = "Optional Node.js release base URL. Defaults to https://nodejs.org/download/release."
+required = false
